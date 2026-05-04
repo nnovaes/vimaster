@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vimaster"
+version = "0.1.0"
+description = "TUI vim motion trainer — learn by doing, in real vim"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=0.80",
+    "watchdog>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+vimaster = "vimaster.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vimaster"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
